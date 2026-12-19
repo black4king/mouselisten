@@ -1,62 +1,6 @@
-# MouseListen — 本地语音输入（定制分支）
-
-基于 [ba4io/voice-input](https://github.com/ba4io/voice-input)（MIT）修改的 Windows 语音输入工具：**按住鼠标“前进”侧键说话，松开后文字自动输入到当前光标所在的输入框**。全程本机识别，不联网、无账号、无额度、语音不上传。
-
-## 这个分支做了什么
-
-- **按住说话**：语音键是鼠标“前进”侧键（XBUTTON2），按住开始录音、松开结束；“后退”侧键保持浏览器后退等原有功能。
-- **只在输入框里生效**：用 UI Automation 判断当前焦点是否在可编辑控件上。不在输入框时，侧键原样交还给程序：网页空白处按侧键仍是“后退”，游戏里按侧键仍是游戏按键，也不会误把游戏声音静音。
-- **不带标点**：识别结果自动去掉中英文标点（配置项 `no_punctuation`）。
-- **显卡加速**：启动时把 pip 安装的 cuBLAS / cuDNN 加入 PATH，让 faster-whisper 正确使用 NVIDIA GPU；没有显卡时自动退回 CPU。
-- **正常退出**：双击 `退出语音输入.bat` 即可退出程序，恢复音量并释放鼠标侧键，不需要去任务管理器杀进程。
-- **模型预置**：使用 `large-v3-turbo`，首次运行无需下载（模型不在本仓库内，放在本机 HuggingFace 缓存）。
-
-## 快速开始
-
-1. Windows 10/11，安装 Python 3.10 / 3.11 / 3.13（勾选 Add Python to PATH）。
-2. 在项目目录执行：
-
-   ```
-   python -m venv .venv
-   .venv\Scripts\python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt nvidia-cublas-cu12 nvidia-cudnn-cu12
-   ```
-
-3. 双击 `start_voice.vbs` 启动（无窗口，后台运行）。
-4. 把光标点进任意输入框（浏览器地址栏、聊天框等），**按住**鼠标“前进”侧键说话，**松开**后文字自动输入。
-5. 不想用时双击 `退出语音输入.bat`。
-
-## 常用配置（`config.json`）
-
-| 键 | 说明 |
-| --- | --- |
-| `only_in_text_input` | `true` 表示只在输入框内启用侧键/热键；设为 `false` 则恢复全局启用 |
-| `always_enable_apps` | 进程名列表（如 `["xxx.exe"]`），这些程序里跳过输入框判断、始终启用 |
-| `no_punctuation` | `true` 表示去掉识别结果中的所有标点 |
-| `model` | 识别模型，默认 `large-v3-turbo` |
-| `hotkey` | 备用键盘热键，默认 `right ctrl`（按住说话） |
-| `mute_background` | 录音时静音其它声音，防止音乐被录进去 |
-
-`hotwords.txt`（热词纠错）即时生效。改 `config.json` 后重启程序生效。
-
-## 已知限制
-
-- 没有图形界面和托盘图标，状态看日志 `voice_input.log`。
-- 少数自绘输入框不被 UI Automation 识别；可把程序名加进 `always_enable_apps`。
-- 以管理员身份运行的程序里无法自动输入文字（Windows 权限限制）。
-- 去掉标点会连小数点和百分号一起去掉（如 `3.14` → `314`）。
-- 首次加载模型需要几秒；模型文件约 1.6GB，不在仓库中。
-
-## 致谢与许可
-
-本项目的核心代码来自 [ba4io/voice-input](https://github.com/ba4io/voice-input)，MIT 许可，版权归原作者 GoujuLab。本仓库只包含上述本地化修改，沿用原许可，完整文本见 [LICENSE](LICENSE)。
-
----
-
 <p align="center"><img src="assets/hero.png" alt="本地语音输入：Whisper 本机跑 · 无额度 · 不联网" width="800"></p>
 
-# 上游项目说明（ba4io/voice-input）
-
-以下为原项目 README，部分用法与本项目不同（本项目请使用上文的“前进侧键按住说话”）。
+# 本地语音输入
 
 按一下键，说一句话，文字直接出现在光标处。全部在本机跑，不联网，不上传，没有额度限制。
 
