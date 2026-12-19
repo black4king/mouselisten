@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+config.json
+whisper.txt
+language.txt
+voice_input_*.wav
