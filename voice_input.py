@@ -2132,12 +2132,28 @@ def main():
     log("就绪。键盘 %s 按住说；鼠标“%s”侧键 按住说、松开结束（仅在输入框内生效）。"
         % (kb_ok or "无", "前进" if VOICE_MOUSE_BUTTON == 2 else "后退"))
 
+    # [本机补丁] 双击“退出语音输入.bat”会生成 exit.flag，主循环看到后正常退出（恢复音量、放开侧键）
+    exit_flag = os.path.join(BASE_DIR, "exit.flag")
+    try:
+        if os.path.exists(exit_flag):
+            os.remove(exit_flag)
+    except OSError:
+        pass
+
     try:
         while True:
             time.sleep(1)
+            if os.path.exists(exit_flag):
+                log("收到退出请求（exit.flag），退出")
+                break
     except KeyboardInterrupt:
         log("退出")
     finally:
+        try:
+            if os.path.exists(exit_flag):
+                os.remove(exit_flag)
+        except OSError:
+            pass
         unmute_background()
 
 
